@@ -1,51 +1,13 @@
 ---
-import BackToTop from "@components/ui/BackToTop";
-import Breadcrumbs from "@components/ui/Breadcrumbs";
-import Layout from "@layouts/Layout.astro";
-import { marked } from "marked";
-import { siteConfig } from "../config";
-
-const termsContent = Object.values(import.meta.glob("./content/terms.md", { eager: true }))[0] as { rawContent(): string };
-const htmlContent = marked(termsContent.rawContent());
+import LegalDocument from "@components/legal/LegalDocument.astro";
+import termsEn from "../data/legal/terms_en.md?raw";
+import termsZh from "../data/legal/terms_zh.md?raw";
 ---
 
-<Layout
-  title="MiniBili 服务条款 - iOS哔哩哔哩第三方客户端使用协议"
-  description="MiniBili 服务条款 - 使用 MiniBili 应用的规则和指南"
->
-  <main class="min-h-screen max-w-3xl mx-auto px-4 py-8">
-    <Breadcrumbs items={[{ label: "Terms of Service" }]} />
-    <div class="prose prose-gray dark:prose-invert prose-sm sm:prose-base max-w-none">
-      <div set:html={htmlContent} />
-    </div>
-  </main>
-  <BackToTop client:load />
-</Layout>
-
-<style is:global>
-  .prose {
-    --tw-prose-headings: theme(colors.gray.900);
-    --tw-prose-links: theme(colors.blue.600);
-    --tw-prose-bold: theme(colors.gray.900);
-    --tw-prose-invert-headings: theme(colors.white);
-    --tw-prose-invert-links: theme(colors.blue.400);
-    --tw-prose-invert-bold: theme(colors.white);
-  }
-  
-  .prose {
-    a {
-      text-decoration: none;
-      &:hover { text-decoration: underline; }
-    }
-
-    h1, h2, h3, h4, h5, h6 { color: theme(colors.gray.900); }
-    p, li { color: theme(colors.gray.700); }
-    strong { color: theme(colors.gray.800); }
-  }
-
-  .dark .prose {
-    h1, h2, h3, h4, h5, h6 { color: theme(colors.white); }
-    p, li { color: theme(colors.gray.300); }
-    strong { color: theme(colors.gray.200); }
-  }
-</style>
+<LegalDocument
+  title="服务条款 Terms of Service - MiniBili"
+  description="MiniBili 服务条款：使用许可、账户与安全、内容与版权及免责声明。MiniBili 为非官方 B站第三方客户端。"
+  label="服务条款"
+  markdownZh={termsZh}
+  markdownEn={termsEn}
+/>

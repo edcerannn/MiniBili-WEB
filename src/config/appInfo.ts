@@ -1,18 +1,23 @@
 import type { StoreLinks } from "./types";
+import { productFacts } from "./productFacts";
 
 export const appInfo = {
-	title: "MiniBili - 免费无广的iOS哔哩哔哩第三方客户端",
-	description:
-		"免费、无广告、无跟踪器的iOS第三方哔哩哔哩客户端。",
+	title: "MiniBili - 免费无广告的 B站第三方客户端 | iPhone、iPad、Mac、Apple Watch",
+	description: productFacts.description,
 	logo: {
-		src: "MiniBili.png",
+		src: "/MiniBili.png",
 	},
 	storeLinks: {
-		apple: "https://testflight.apple.com/join/TgcHSGwb",
+		ios: productFacts.platforms.ios.downloadUrl,
+		macos: productFacts.platforms.macos.downloadUrl,
 	} as StoreLinks,
 	announcement: {
-		message: "TF被下架了，正在联系解决，请耐心等待，恢复后第一时间在群里和官网更新信息。",
-		type: "warning" as const,
+		// 公告显示在首页 Hero 下方。单条可写成 { text, expires: "YYYY-MM-DD" }，过期后构建时自动隐藏
+		message: [
+			"新版本构建、股东版发布与公开版开放已全面自动化，不再人工通知：先行版发布满 30 天后，会自动开放给公开 TestFlight 群组。",
+			"Apple Watch 版已合并到 iOS 版本中，独立的 watchOS 入口不再更新。",
+		],
+		type: "success" as const,
 		dismissible: true,
 		show: true,
 	},

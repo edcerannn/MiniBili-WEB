@@ -1,29 +1,33 @@
 {
-	"name": "landing.bohd4n.dev",
-	"version": "2025.2.3",
+	"name": "minibili-web",
+	"version": "2026.3.17",
 	"scripts": {
 		"dev": "astro dev",
 		"start": "astro dev",
-		"build": "astro build",
-		"preview": "astro preview"
+		"build": "ASTRO_TELEMETRY_DISABLED=1 astro build",
+		"preview": "astro preview",
+		"check": "ASTRO_TELEMETRY_DISABLED=1 astro check",
+		"check:geo": "npm run build && node scripts/check-geo.mjs"
 	},
 	"dependencies": {
-		"@tailwindcss/typography": "^0.5.19",
-		"tailwind-scrollbar-hide": "^4.0.0",
-		"framer-motion": "^12.23.22",
-		"react-icons": "^5.5.0",
-		"tailwindcss": "^3.4.17",
-		"@astrojs/sitemap": "^3.6.0",
 		"@astrojs/react": "^4.4.0",
+		"@astrojs/sitemap": "^3.6.0",
 		"@astrojs/tailwind": "^6.0.2",
-		"react-dom": "^19.1.1",
-		"marked": "^16.3.0",
+		"@tailwindcss/typography": "^0.5.19",
 		"astro": "^5.14.1",
-		"react": "^19.1.1"
+		"marked": "^16.3.0",
+		"react": "^19.1.1",
+		"react-dom": "^19.1.1",
+		"react-icons": "^5.5.0",
+		"tailwind-scrollbar-hide": "^4.0.0",
+		"tailwindcss": "^3.4.17"
 	},
 	"devDependencies": {
+		"@astrojs/check": "^0.9.7",
+		"@types/react": "^19.1.16",
 		"@types/react-dom": "^19.1.9",
-		"@types/react": "^19.1.16"
+		"sharp": "^0.34.5",
+		"typescript": "^5.9.3"
 	},
 	"overrides": {
 		"path-to-regexp": "8.3.0"

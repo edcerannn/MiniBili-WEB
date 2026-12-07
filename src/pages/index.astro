@@ -1,53 +1,36 @@
 ---
-import AppHero from "@components/sections/AppHero";
-import Changelog from "@components/sections/Changelog";
-import Community from "@components/sections/Community";
-import FAQ from "@components/sections/FAQ";
-import Features from "@components/sections/Features";
-import Screenshots from "@components/sections/Screenshots";
-import AnnouncementBanner from "@components/ui/AnnouncementBanner";
-import Lightbox from "@components/ui/Lightbox";
+import AppHero from "@components/sections/AppHero.astro";
+import Changelog from "@components/sections/Changelog.astro";
+import Community from "@components/sections/Community.astro";
+import FAQ from "@components/sections/FAQ.astro";
+import Features from "@components/sections/Features.astro";
+import Screenshots from "@components/sections/Screenshots.astro";
+import AnnouncementBanner from "@components/ui/AnnouncementBanner.astro";
 import FAQSchema from "@components/seo/FAQSchema.astro";
-import OrganizationSchema from "@components/seo/OrganizationSchema.astro";
 import Layout from "@layouts/Layout.astro";
 import { changelog } from "../config/changelog";
 import { siteConfig } from "../config";
 
-const { title, description, screenshots, features, faqs, storeLinks, logo, announcement } = siteConfig;
+const { title, description, features, faqs, announcement } = siteConfig;
 ---
 
-<Layout title={title} description={description} structuredDataType="mobileApplication">
-  <!-- LCP -->
-  <link rel="preload" as="image" href="/MiniBili.png" fetchpriority="high" slot="head" />
+<Layout title={title} description={description} includeApplication alternates={{ "zh-CN": "/", en: "/en/" }}>
+  <FAQSchema items={faqs} slot="head" />
 
-  <main class="min-h-screen max-w-5xl mx-auto px-4 py-8">
+  <main class="mx-auto max-w-[1120px] px-4 pb-8 pt-24 sm:px-6 sm:pt-28">
+    <AppHero />
     {announcement && announcement.show && (
-      <AnnouncementBanner 
+      <AnnouncementBanner
         message={announcement.message}
         type={announcement.type}
         dismissible={announcement.dismissible}
         show={announcement.show}
-        client:load
       />
     )}
-    <AppHero {title} {description} {storeLinks} {logo} />
-    <div class="mb-16"><Screenshots images={screenshots} client:load /></div>
+    <div class="mt-2 sm:mt-6"><Screenshots /></div>
     <Features items={features} />
-    <Changelog items={changelog} client:visible />
-    <FAQ items={faqs} client:visible />
-    <Community client:visible />
+    <Changelog items={changelog} />
+    <FAQ items={faqs} />
+    <Community />
   </main>
 </Layout>
-
-<Lightbox images={screenshots} client:load />
-<FAQSchema items={faqs} />
-<OrganizationSchema />
-
-<style is:global>
-  .screenshots-scroll {
-    scroll-behavior: smooth;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    &::-webkit-scrollbar { display: none; }
-  }
-</style>

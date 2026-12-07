@@ -1,9 +1,22 @@
 import type { IconType } from "react-icons";
 
-export interface DeviceScreenshots {
-	iphone: string[];
-	ipad: string[];
+export enum DeviceType {
+	iOS = "iOS",
+	iPadOS = "iPadOS",
+	macOS = "macOS",
+	tvOS = "tvOS",
+	watchOS = "watchOS",
+	visionOS = "visionOS",
 }
+
+export interface Screenshot {
+	src: string;
+	// 截图说明（用作 alt 文本）
+	zh: string;
+	en: string;
+}
+
+export type DeviceScreenshots = Partial<Record<DeviceType, Screenshot[]>>;
 
 export interface Feature {
 	title: string;
@@ -12,42 +25,50 @@ export interface Feature {
 }
 
 export interface FAQ {
+	// 页面锚点，例如 faq-install
+	id?: string;
 	question: string;
 	answer: string;
 }
 
 export interface StoreLinks {
-	apple: string;
-}
-
-export interface SocialLink {
-	url: string;
-	icon: IconType;
-	label: string;
+	ios: string;
+	macos?: string;
+	tvos?: string;
+	watchos?: string;
+	visionOS?: string;
 }
 
 export interface AppLogo {
 	src: string;
 }
 
+export type AnnouncementMessage = string | { text: string; expires?: string };
+
 export interface Announcement {
-	message: string;
+	message: AnnouncementMessage | AnnouncementMessage[];
 	type?: "warning" | "info" | "success";
 	dismissible?: boolean;
 	show?: boolean;
 }
 
-export interface Review {
-	author: string;
-	rating: number;
+export interface ChangelogEntry {
 	text: string;
-	avatar?: string;
+	images?: string[];
 }
 
 export interface ChangelogUpdates {
-	feature?: string[];
-	improvement?: string[];
-	bugfix?: string[];
+	feature?: (string | ChangelogEntry)[];
+	improvement?: (string | ChangelogEntry)[];
+	bugfix?: (string | ChangelogEntry)[];
+}
+
+export enum AppPlatform {
+	iOS = "iOS",
+	macOS = "macOS",
+	tvOS = "tvOS",
+	watchOS = "watchOS",
+	visionOS = "visionOS",
 }
 
 export interface ChangelogVersion {
@@ -56,6 +77,7 @@ export interface ChangelogVersion {
 	date: string;
 	title?: string;
 	updates: ChangelogUpdates;
+	platforms?: AppPlatform[];
 }
 
 // 状态枚举：0=已完成, 1=开发中, 2=计划中, 3=Bug修复
@@ -81,31 +103,13 @@ export interface AppData {
 	features: Feature[];
 	faqs: FAQ[];
 	storeLinks: StoreLinks;
-	socialLinks: SocialLink[];
 	logo: AppLogo;
 	changelog?: ChangelogVersion[];
 	announcement?: Announcement;
 }
 
-export interface WithImages {
-	images: DeviceScreenshots;
-}
-
 export interface WithItems<T> {
 	items: T[];
-}
-
-export interface StoreButtonProps {
-	href: string;
-	label: string;
-	storeName: string;
-}
-
-export interface AppHeroProps {
-	title: string;
-	description: string;
-	storeLinks: StoreLinks;
-	logo: AppLogo;
 }
 
 export interface BreadcrumbsProps {
@@ -115,31 +119,6 @@ export interface BreadcrumbsProps {
 	}[];
 }
 
-export interface DeviceToggleProps {
-	activeDevice: "iphone" | "ipad";
-	onToggle: (device: "iphone" | "ipad") => void;
-}
-
-export interface GithubCornerProps {
-	href: string;
-}
-
-export interface FeaturesProps extends WithItems<Feature> {}
-export interface FAQProps extends WithItems<FAQ> {}
-export interface ReviewsProps extends WithItems<Review> {}
-export interface SocialLinksProps extends WithItems<SocialLink> {}
-export interface ChangelogProps extends WithItems<ChangelogVersion> {}
-export interface RoadmapProps extends WithItems<TodoNode> {}
-
-export type ScreenshotsProps = WithImages;
-export type LightboxProps = WithImages;
-
-export function areImagesEqual<T extends WithImages>(
-	prevProps: T,
-	nextProps: T,
-): boolean {
-	return (
-		prevProps.images.iphone === nextProps.images.iphone &&
-		prevProps.images.ipad === nextProps.images.ipad
-	);
-}
+export interface FeaturesProps extends WithItems<Feature> { }
+export interface FAQProps extends WithItems<FAQ> { }
+export interface ChangelogProps extends WithItems<ChangelogVersion> { }

@@ -1,52 +1,62 @@
 <div align="center">
-  <img src="public/MiniBili.png" alt="MiniBili Logo" width="120" height="120" style="border-radius: 24px;">
+  <img src="public/MiniBili.png" alt="MiniBili Logo" width="120" height="120">
 
-  <p style="font-size: 18px; color: #666; margin-bottom: 24px;">
-    <strong>免费、无广告、无跟踪器的 iOS 第三方哔哩哔哩客户端</strong>
+  <h1>MiniBili</h1>
+
+  <p>
+    <strong>免费、无广告、无跟踪器的全苹果平台第三方哔哩哔哩客户端</strong>
+  </p>
+
+  <p>
+    <a href="https://minibili.zhaohe.org">
+       <img alt="Website" src="https://img.shields.io/badge/Website-minibili.zhaohe.org-blue?style=for-the-badge&logo=safari">
+    </a>
   </p>
 
   <p>
     <img alt="GitHub stars" src="https://img.shields.io/github/stars/ResistanceTo/MiniBili-WEB?style=flat-square&logo=github">
     <img alt="GitHub forks" src="https://img.shields.io/github/forks/ResistanceTo/MiniBili-WEB?style=flat-square&logo=github">
     <img alt="GitHub issues" src="https://img.shields.io/github/issues/ResistanceTo/MiniBili-WEB?style=flat-square&logo=github">
-    <img alt="GitHub license" src="https://img.shields.io/github/license/ResistanceTo/MiniBili-WEB?style=flat-square">
+    <img alt="GitHub last commit" src="https://img.shields.io/github/last-commit/ResistanceTo/MiniBili-WEB?style=flat-square&logo=github">
   </p>
 
-  <p>
-    <img alt="GitHub last commit" src="https://img.shields.io/github/last-commit/ResistanceTo/MiniBili-WEB?style=flat-square&logo=github">
-    <img alt="GitHub top language" src="https://img.shields.io/github/languages/top/ResistanceTo/MiniBili-WEB?style=flat-square">
-    <img alt="Website status" src="https://img.shields.io/website?style=flat-square&url=https%3A%2F%2Fminibili.zhaohe.org">
-  </p>
 </div>
 
 ---
 
 ### 📱 关于 MiniBili
 
-MiniBili 是一个专为 iOS 平台设计的第三方哔哩哔哩客户端，使用SwiftUI编写。
+MiniBili 是一个专为苹果生态设计的第三方哔哩哔哩客户端，支持 iOS、iPadOS、watchOS、macOS (tvOS、visionOS) ，使用 SwiftUI 编写。
 
-####  系统要求
-- iOS 17.0 或更高版本
-- iPhone、iPad 兼容
+**官网**: [minibili.zhaohe.org](https://minibili.zhaohe.org) （请前往官网获取 TestFlight 链接）
 
----
-
-### ✨ 核心特点
-
-- 🆓 **完全免费** - 无需付费，无内购项目
-- 🚫 **零广告干扰** - 纯粹的观看体验
-- 🔒 **隐私保护** - 不收集任何用户数据，不使用跟踪器
-- 📱 **原生体验** - 专为 iOS 优化，流畅自然
-- ⚡ **轻量高效** - 只有不到20MB，体积小运行快
+| 平台             | 状态          | 系统要求 |
+| :--------------- | :------------ | :------- |
+| **iOS / iPadOS** | ✅ **已发布** | 26.0+    |
+| **watchOS**      | ✅ **已发布** | 26.0+    |
+| **macOS**        | ✅ **已发布** | 26.0+    |
+| **tvOS**         | 开发中        | 26.0+    |
+| **visionOS**     | 规划中        | 1.0+     |
 
 ---
 
-### ⚠️ 重要说明
+### 💖 支持项目
 
-- MiniBili 是**非官方**第三方客户端，与哔哩哔哩官方无关
-- 本应用是**闭源项目**，仅供免费使用
-- 所有数据均通过哔哩哔哩官方 API 获取
-- 开发者不运营任何后端服务器
+如果这个项目对你有帮助，欢迎通过以下方式支持：
+
+- ⭐ 给项目点个 Star
+- 💰 [爱发电赞助](https://afdian.com/a/ResistanceTo)
+
+你的支持是我持续更新的动力！
+
+---
+
+### 🛠️ 官网开发说明
+
+- `npm run dev` 本地预览，`npm run check:geo` 构建并检查 SEO/GEO（canonical、sitemap、结构化数据、llms.txt 等）。
+- 产品事实（平台、系统要求、下载链接、赞助权益）统一写在 `src/config/productFacts.ts`，FAQ、结构化数据和 `llms.txt` 都从这里生成。
+- 截图放在 `public/screenshots/`，构建时会自动生成多尺寸版本到 `public/_img/`（不提交到仓库）。
+- 首页公告在 `src/config/appInfo.ts`，单条可设置 `expires` 到期自动隐藏。
 
 ---
 
@@ -56,25 +66,12 @@ MiniBili 是一个专为 iOS 平台设计的第三方哔哩哔哩客户端，使
 
 ---
 
-
-### 📮 联系方式
-
-- 💬 **Telegram 群组**: [加入 MiniBili 用户群](https://t.me/MiniBiliGroup) - 与其他用户交流讨论
-- 🐛 **反馈问题**: [GitHub Issues](https://github.com/ResistanceTo/MiniBili-WEB/issues) - 提交 Bug 报告
-- 💡 **功能建议**: [GitHub Discussions](https://github.com/ResistanceTo/MiniBili-WEB/discussions) - 分享想法和建议
-
----
-
 ### ⚠️ 免责声明
 
 MiniBili 是非官方的第三方哔哩哔哩客户端，与哔哩哔哩（Bilibili）官方无关。本应用仅供学习和个人使用。
 
 <div align="center">
   <p>Made with ❤️ by ResistanceTo</p>
-
-  <p>
-    <sub>如果这个项目对你有帮助，欢迎 Star ⭐</sub>
-  </p>
 
   <p>
     <a href="https://github.com/ResistanceTo/MiniBili-WEB/issues">🐛 报告问题</a>

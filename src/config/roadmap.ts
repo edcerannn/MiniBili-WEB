@@ -61,11 +61,29 @@ export const roadmap: TodoNode[] = [
 		children: [
 			{
 				title: "视频",
-				status: TodoStatus.Completed,
+				children: [
+					{
+						title: "观看",
+						status: TodoStatus.Completed,
+					}
+				]
 			},
 			{
 				title: "综合",
-				status: TodoStatus.Completed,
+				children: [
+					{
+						title: "文本动态",
+						status: TodoStatus.Completed,
+					},
+					{
+						title: "图片动态",
+						status: TodoStatus.Completed,
+					},
+					{
+						title: "评论信息",
+						status: TodoStatus.Completed,
+					},
+				]
 			}
 		],
 	},
@@ -151,7 +169,7 @@ export const roadmap: TodoNode[] = [
 							},
 							{
 								title: "搜索",
-								status: TodoStatus.Planned,
+								status: TodoStatus.Completed,
 							}
 						]
 					},
@@ -189,6 +207,10 @@ export const roadmap: TodoNode[] = [
 							},
 							{
 								title: "播放",
+								status: TodoStatus.Completed,
+							},
+							{
+								title: "删除稍后再看",
 								status: TodoStatus.Completed,
 							}
 						]
@@ -265,11 +287,11 @@ export const roadmap: TodoNode[] = [
 				children: [
 					{
 						title: "弹幕播放",
-						status: TodoStatus.InProgress,
+						status: TodoStatus.Completed,
 					},
 					{
 						title: "弹幕设置",
-						status: TodoStatus.Bug,
+						status: TodoStatus.Planned,
 					},
 					{
 						title: "高级弹幕",
@@ -294,7 +316,7 @@ export const roadmap: TodoNode[] = [
 					},
 					{
 						title: "分享",
-						status: TodoStatus.Planned,
+						status: TodoStatus.Completed,
 					},
 					{
 						title: "关注",
@@ -302,7 +324,7 @@ export const roadmap: TodoNode[] = [
 					},
 					{
 						title: "稍后再看",
-						status: TodoStatus.Planned,
+						status: TodoStatus.Completed,
 					},
 				]
 			},
@@ -329,6 +351,10 @@ export const roadmap: TodoNode[] = [
 						title: "缓存资源删除",
 						status: TodoStatus.Completed,
 					},
+					{
+						title: "下载到图库",
+						status: TodoStatus.InProgress,
+					},
 				]
 			},
 			{
@@ -336,11 +362,15 @@ export const roadmap: TodoNode[] = [
 				children: [
 					{
 						title: "直接拿最高画质",
-						status: TodoStatus.Planned,
+						status: TodoStatus.Completed,
+					},
+					{
+						title: "设置默认清晰度",
+						status: TodoStatus.Completed,
 					},
 					{
 						title: "手动选择清晰度",
-						status: TodoStatus.Planned,
+						status: TodoStatus.Completed,
 					}
 				]
 			},
@@ -378,11 +408,15 @@ export const roadmap: TodoNode[] = [
 	},
 	{
 		title: "番剧",
-		status: TodoStatus.Planned,
+		status: TodoStatus.Completed,
+	},
+	{
+		title: "直播",
+		status: TodoStatus.Completed,
 	},
 	{
 		title: "电影",
-		status: TodoStatus.Planned,
+		status: TodoStatus.Completed,
 	},
 	{
 		title: "评论",
@@ -450,7 +484,7 @@ export const roadmap: TodoNode[] = [
 					},
 					{
 						title: "最新",
-						status: TodoStatus.Planned,
+						status: TodoStatus.Completed,
 					}
 				]
 			}
@@ -473,16 +507,12 @@ export const roadmap: TodoNode[] = [
 		title: "其他需要优化的部分",
 		children: [
 			{
-				title: "播放进度记录",
-				status: TodoStatus.Planned,
-			},
-			{
 				title: "点击全屏后，视频被暂停",
-				status: TodoStatus.Planned,
+				status: TodoStatus.Completed,
 			},
 			{
 				title: "简介部分做成可收起设计，同官B",
-				status: TodoStatus.Planned,
+				status: TodoStatus.Completed,
 			},
 			{
 				title: "「iOS26」底部菜单参考App Store设计，单独搜索按钮",
@@ -494,7 +524,7 @@ export const roadmap: TodoNode[] = [
 			},
 			{
 				title: "播放进度记录同步",
-				status: TodoStatus.Planned,
+				status: TodoStatus.Completed,
 			},
 			{
 				title: "高刷屏帧率问题",
@@ -510,11 +540,19 @@ export const roadmap: TodoNode[] = [
 			},
 			{
 				title: "透明logo优化",
-				status: TodoStatus.Planned,
+				status: TodoStatus.Completed,
 			},
 			{
 				title: "顶部状态栏优化",
-				status: TodoStatus.Planned,
+				status: TodoStatus.Completed,
+			},
+			{
+				title: "黑暗主题下，优化部分字体和背景颜色对比度不足的问题",
+				status: TodoStatus.Completed,
+			},
+			{
+				title: "其他插件集成，如空降助手等",
+				status: TodoStatus.Completed,
 			}
 		]
 	}
